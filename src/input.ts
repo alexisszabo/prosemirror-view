@@ -402,6 +402,7 @@ class MouseDown {
   extend: boolean
   // Information about the node that this may drag
   mightDrag: {node: Node, elt: Element | undefined, pos: number, addAttr: boolean} | boolean
+  didDrag = false
   lastPos: number = -1
 
   // Anchor for the selection. With shift held, this will be the
@@ -503,8 +504,10 @@ class MouseDown {
     if (this.view.state.doc != this.startDoc) pos = this.view.posAtCoords(eventCoords(event))
     if (!pos) return
 
-    if (this.mightDrag) {
-      this.maybeRunHandler(pos, event) || this.select(pos, true)
+    if (!this.didDrag) {
+      let handled = this.maybeRunHandler(pos, event)
+      // Only a possible drag deferred its initial selection until mouseup.
+      if (!handled && this.mightDrag) this.select(pos, true)
     }
     event.preventDefault()
   }
@@ -514,9 +517,9 @@ class MouseDown {
       this.done()
       return
     }
-    if (this.mightDrag &&
-        (Math.abs(this.event.x - event.clientX) > 8 || Math.abs(this.event.y - event.clientY) > 8)) {
+    if (Math.abs(this.event.x - event.clientX) > 8 || Math.abs(this.event.y - event.clientY) > 8) {
       this.mightDrag = false
+      this.didDrag = true
     }
     if (!this.mightDrag) {
       let pos = this.view.posAtCoords(eventCoords(event))
@@ -527,6 +530,8 @@ class MouseDown {
 
   select(pos: {pos: number, inside: number, affinity: -1 | 0 | 1}, first: boolean) {
     if (pos.pos == this.lastPos) return
+    // Even a movement below the drag threshold can select text.
+    if (!first) this.didDrag = true
     this.lastPos = pos.pos
 
     let {view} = this, {doc} = view.state
