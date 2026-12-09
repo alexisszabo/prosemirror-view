@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProseMirror mouse click regression</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <main>
+    <h1>ProseMirror click handlers</h1>
+    <p>Single-click a word in each editor with a mouse, without dragging. All three counters should increase once.</p>
+    <div class="comparison">
+      <section id="previous">
+        <h2>prosemirror-view <strong>1.44.1</strong></h2>
+        <div class="editor"></div>
+        <div>DOM click <output>0</output></div>
+        <div>handleClickOn <output>0</output></div>
+        <div>handleClick <output>0</output></div>
+      </section>
+      <section id="current">
+        <h2>prosemirror-view <strong>1.44.2</strong></h2>
+        <div class="editor"></div>
+        <div>DOM click <output>0</output></div>
+        <div>handleClickOn <output>0</output></div>
+        <div>handleClick <output>0</output></div>
+      </section>
+    </div>
+    <button onclick="location.reload()">Reset editors</button>
+  </main>
+</body>
+</html>

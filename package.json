@@ -1,0 +1,13 @@
+{
+  "name": "prosemirror-click-reproduction",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite" },
+  "dependencies": {
+    "prosemirror-model": "1.25.13",
+    "prosemirror-state": "1.4.4",
+    "view-1441": "npm:prosemirror-view@1.44.1",
+    "prosemirror-view": "1.44.2"
+  },
+  "devDependencies": { "vite": "6.4.6" }
+}
